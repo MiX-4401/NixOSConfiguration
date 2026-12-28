@@ -1,9 +1,0 @@
-{ ... }:
-
-{
-    imports = [
-        ./DefaultApplications
-        ./Shell
-        ./Cursor
-    ];
-}

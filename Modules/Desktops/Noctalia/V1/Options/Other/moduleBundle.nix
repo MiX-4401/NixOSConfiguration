@@ -1,0 +1,9 @@
+{ ... }:
+
+{
+    imports = [
+        ./DefaultAssociations
+        ./Shell
+        ./Cursor
+    ];
+}

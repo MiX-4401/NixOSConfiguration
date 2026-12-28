@@ -1,35 +1,25 @@
-{ pkgs, ... }:
+{ lib, username, pkgs, config, ... }:
 
 {
-  imports = [
-    # Host unique
-    ./hardware-configuration.nix
+    imports = [
+        # Bootstrap imports
+        ../../../Modules/System/V1/bootstrap.nix     # Import of the systems environment configurations
+        ../../../Modules/Noctalia/V1/bootstrap.nix   # Import of the desktop environment configurations
+        ./CoreConfigs/system.nix
+        ./CoreConfigs/desktop.nix
+        
+        # Host specific imports
+        ./hardware-configuration.nix                # Imwport of hardware configurations and mount points 
+        ./OtherConfigs/disko-config.nix             # Enable disko management of storage device partitions
+        ./OtherConfigs/fingerprint.nix              # Enable fingerprint auth for PAM and sudo
+        # ./OtherConfigs/lanzaboote.nix               # Enable secureboot via Lanzaboote implementation
+    ];
 
-    # System immutable
-    ../../Modules/System/bootstrap.nix
-    ../../Modules/LPDesktop/default.nix
+    # Host specific software
+    environment.systemPackages = with pkgs; [
+        microcode-intel
+        jellyfin-desktop
+    ];
     
-    # System mutable
-    ../../Modules/System/Base/moduleBundle.nix
-    ../../Modules/System/Security/moduleBundle.nix
-  ];
-
-  # Base settings
-  BaseSetAllowUnfreeSoftware.enable = true;
-  BaseSetHostname.hostname = "ejlaptop";
-  BaseSetOSVersion.version = "24.05";
-  BaseSetGarbageCollection.enable = true;
-  BaseSetDownloadBufferSize.size = 134217728;
-
-  # Security settings
-  SecurityHardenFirewall.enable = true;
-  SecurityHardenSSH.enable = false;
-  SecurityHardenRoot.enable = true;
-  SecurityHardenSudo.enable = true;
-
-  # Host specific global packages
-  environment.systemPackages = with pkgs; [
-    microcode-intel
-    sof-firmware
-  ];
+    boot.kernelPackages = pkgs.linuxPackages_zen;
 }

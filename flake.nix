@@ -8,20 +8,29 @@
         ###################
 
         # NixOS nixpkgs contains: Software packages, helper libraries
-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
         nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+        # Noctalia contains: Premade desktop environment
+        noctalia.url = "github:noctalia-dev/noctalia";
+        noctalia.inputs.nixpkgs.follows = "nixpkgs";
+
+        noctalia-plugins = {
+            url = "github:noctalia-dev/official-plugins";
+            flake = false;
+        };
     
         # Diskio contains: Helper libraries for declarative disk management
         disko.url = "github:nix-community/disko";
         disko.inputs.nixpkgs.follows = "nixpkgs";
 
         # Home manager contains: Software helper libraries for ~/.config and ~/ management
-        home-manager.url = "github:nix-community/home-manager/release-26.05";
+        home-manager.url = "github:nix-community/home-manager/release-26.11";
         home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-        # Stylix contains: Software helper libraries for system/application appearence management 
-        stylix.url = "github:nix-community/stylix/release-26.05";
-        stylix.inputs.nixpkgs.follows = "nixpkgs";
+        # Lanzaboote contains: Herlper libraries for enabling secureboot systems
+        lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
+        lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
 
         # NixFlatpak contains: Software helper for declaritive Flatpak management (used for Bottles)
         # nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
@@ -44,7 +53,7 @@
         };
     };
 
-    outputs = inputs@{ self, nixpkgs, home-manager, disko, noctalia, flatpaks, ... }:
+    outputs = inputs@{ self, nixpkgs, home-manager, disko, lanzaboote, noctalia, flatpaks, ... }:
     let
         # Import my custom lib functions
         system = "x86_64-linux";
@@ -65,7 +74,7 @@
             hostname = "ejdesktop";
             username = "ejradford";
             system = system;
-            modules = [ ./Hosts/ejdesktop/V4/configuration.nix ];
+            modules = [ ./Hosts/ejdesktop/V1/configuration.nix ];
             specialArgs = { };
         };
 
@@ -74,8 +83,7 @@
             hostname = "ejlaptop";
             username = "ejradford";
             system = system;
-            # modules = [ ./Hosts/ejlaptop/V4/configuration.nix ];
-            modules = [ ./Hosts/ejlaptop/V4/configuration.nix ];
+            modules = [ ./Hosts/ejlaptop/V1/configuration.nix disko.nixosModules.disko ];
             specialArgs = { };
         };
 
