@@ -1,25 +1,10 @@
-https://xeiaso.net/blog/paranoid-nixos-2021-07-18/
+
 TODO: Finaillse Firewall managent and add Fail2Ban
 TODO: Investigate NixoS morph or nixops
 TODO: Mount everything except /nix as noexec in mountoptions and other dedication mountpoints with further restrictions (investigate this)
 TODO: Move to Noctalia
 TODO: Look into Bubble wrap with Noctalia setting launch_apps_custom_command (https://docs.noctalia.dev/noctalia/v5.8.0/configuration/general/)
-TODO: Harden Noctalia with [storage] shell settings (https://docs.noctalia.dev/noctalia/v5.8.0/configuration/general/)
-TODO: Diskos disk partitioning w/ LUKs encryption
-TODO: Git hardening
-TODO: pam 2fa
-todo: lockdwn unknown devices
-todo: secureboot
-todo: advanced decryption key on luks method
-TODO: BTRFS filesystem
 
-BUG:
-FIXME: ejdesktop host virtulisation not seemlessly returning back to Linux
-
-Future possibilites: 
-NixOS Impermanence: Make / dir ephemeral (reset at boot)
-NixOS lanzaboote: Secure boot support
-NixOS Agenix: Better secret management
 
 * systemd global attibutes to set - This is a ridiciclous task to setup, however I have built the bones to allow this to happen
 umask = 777

@@ -1,0 +1,33 @@
+Overall:
+FIX: Need to rewrite all options to match what I have written in the relevant glossaries
+FIX: Need to create sleep/hibernation module
+FIX: Need to create idle module 
+FIX: Need to create/fix git module
+FEAT: Need to investigate proper secret management (Agenix)
+FIX: Need to understand and ensure a single networkamanger (networkmanager) is set which can be overidden if required
+FEAT: Need to update firewall module to include a modern firewall service and fail2ban
+
+ejlaptop:
+FEAT: Need to setup Lanzaboote
+FEAT: Need to setup UEFI protector
+
+ejdesktop:
+FEAT: Need to port configs to 26.11
+FEAT: Need to setup Lanzaboote
+FEAT: Need to setup disko
+FEAT: Need to move to LUKs
+FEAT: Need to move to BTRFS
+FEAT: Need to setup UEFI protector
+FEAT: Need to move to Noctalia  
+FEAT: Need to create YubiKey module for PAM/LUKs 2fa
+
+BUG:
+FIXME: ejdesktop host virtulisation not seemlessly returning back to Linux
+
+Future possibilites: 
+FEAT: NixOS Impermanence: Make / dir ephemeral (reset at boot)
+FEAT: NixOS appamor or nixwrap (https://github.com/rti/nixwrap)
+FEAT: Harden Noctalia with [storage] shell settings (https://docs.noctalia.dev/noctalia/v5.8.0/configuration/general/)
+
+Other:
+Overall hardening techniques: https://xeiaso.net/blog/paranoid-nixos-2021-07-18/

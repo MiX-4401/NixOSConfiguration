@@ -44,7 +44,7 @@
         zen-browser.inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, homeManager, disko, lanzaboote, noctalia, flatpaks, ... }:
+    outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, homeManager, disko, lanzaboote, noctalia, ... }:
     let
         # Set default packages
         system = "x86_64-linux";
