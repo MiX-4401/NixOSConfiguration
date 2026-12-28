@@ -2,7 +2,7 @@
 
 {
 
-    options.core.system.security.hardenPam = {
+    options.MyCore.security.hardenPam = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = true;

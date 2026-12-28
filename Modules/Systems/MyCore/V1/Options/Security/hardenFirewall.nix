@@ -1,7 +1,7 @@
 { lib, config, ... }:
 
 {
-    options.core.system.security.hardenFirewall = {
+    options.MyCore.security.hardenFirewall = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = true;
@@ -24,12 +24,12 @@
     # Hardening firewall settings
     config = {
         networking.firewall = {
-            enable = config.core.system.security.hardenFirewall.enable;
+            enable = config.MyCore.security.hardenFirewall.enable;
             logRefusedPackets = true; # Log refused packets - accessible via: journalctl -u firewall
 
             # Allow specific incomming traffic
-            allowedTCPPorts = config.core.system.security.hardenFirewall.allowedTCPPorts ++ (if config.services.openssh.enable then config.services.openssh.ports else [ ]);   # Add SSH port by defaultif SSH is enabled
-            allowedUDPPorts = config.core.system.security.hardenFirewall.allowedUDPPorts ++ [ ];
+            allowedTCPPorts = config.MyCore.security.hardenFirewall.allowedTCPPorts ++ (if config.services.openssh.enable then config.services.openssh.ports else [ ]);   # Add SSH port by defaultif SSH is enabled
+            allowedUDPPorts = config.MyCore.security.hardenFirewall.allowedUDPPorts ++ [ ];
         };
     };
 }

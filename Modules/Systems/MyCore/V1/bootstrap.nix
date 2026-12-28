@@ -1,4 +1,4 @@
-{ inputs, pkgs, username, ... }: 
+{ inputs, pkgs, username, hostname, ... }: 
 
 {
 
@@ -11,38 +11,31 @@
     ];
 
     # NixOS
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-    environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
+    nix.settings.experimental-features = [ "nix-command" "flakes" ];                    # Enable flake commands
+    networking.hostName = hostname;                                                     # Set hostname
+    environment.extraInit = "umask 0077";                                               # Set default permissions for new files/folders
+    security.loginDefs.settings.UMASK = "077";
     
-    # Umask
-    environment.extraInit = "umask 0077";
-
     # Boot
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
+    boot.loader.systemd-boot.enable = true;                                             # Set bootloader as systemd
+    boot.loader.efi.canTouchEfiVariables = true;                                        # Allow modyfing UEFI NVRAM to register the bootloader when NixOS is installed
     
     # Time/language/keyboard settings
-    time.timeZone = "Australia/Melbourne";
-    i18n.defaultLocale = "en_AU.UTF-8";
-    services.xserver.xkb.layout = "au";
+    time.timeZone = "Australia/Melbourne";                                              # Set timezone to Australia, Melbourne
+    i18n.defaultLocale = "en_AU.UTF-8";                                                 # Set local
+    services.xserver.xkb.layout = "au";                                                 # Set keyboard layout
     services.xserver.xkb.variant = "";
 
     # Services
-    services = {
-        upower.enable = true;
-        power-profiles-daemon.enable = true;
-    };
+    services.upower.enable = true;                                                      # Enable upower power management
+    services.power-profiles-daemon.enable = true;                                       # Enable power profiles for power extended management
 
-    # Noctalia configuration
-    networking.networkmanager.enable = true;
-    hardware.bluetooth.enable = true;
-
-    # Set umask
-    security.loginDefs.settings.UMASK = "077";
+    # Networking
+    networking.networkmanager.enable = true;                                            # Enable NetworkManager as the default networkmanager
+    hardware.bluetooth.enable = true;                                                   # Enable bluetoothe hardware
 
     # Users
-    users.users.${username} = {
+    users.users.${username} = {                                                         # Create the defautl user with username passed from the nix flake
         isNormalUser = true;
         extraGroups = [ "wheel" "libvirtd" "networkmanager" ];
         shell = pkgs.zsh;
@@ -69,28 +62,30 @@
 
     '';
 
-    # System fonts
+    # System fonts                                                                                  # Install default fonts
     fonts.packages = with pkgs; [
         noto-fonts      # My favorite font pack <|:P
     ];
 
     # System packages
-    environment.systemPackages = with pkgs; [
-        nethogs         # Network interface usage monitor 
+    environment.systemPackages = with pkgs; [                                                       # Install default software
         ncdu            # Filesystem size viewer (like WizTree)
         brightnessctl   # Screen brightness controls 
         dosfstools      # DOS file system libraries
         ntfs3g          # DOS file system libraries
+        btrfs-progs     # BTRFS file system libraries
         zip             # .zip tools
         unzip           # .zip unzip tools
         zstd            # .zstd tools
         gnutar          # .tar tools
-        usbutils        # Usb utility tools
+        usbutils        # Usb utility tools           
+        sbctl           # Secure boot utilities
     ];
 
-    programs = {
+    programs = {                                                                                    # Install default software
         zsh.enable = true;      # CLI shell
         git.enable = true;      # CLI project manager
         nano.enable = true;     # Simple TUI text editor
+        yazi.enable = true;     # File browsing utility
     };
 }

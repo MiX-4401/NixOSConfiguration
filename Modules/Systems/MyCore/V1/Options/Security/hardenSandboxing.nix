@@ -1,7 +1,7 @@
 { pkgs, lib, config, ... }:
 
 {
-    options.core.system.security.hardenSandboxing = {
+    options.MyCore.security.hardenSandboxing = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = false;
@@ -9,7 +9,7 @@
         };
     };
 
-    config = lib.mkIf config.core.system.security.hardenSandboxing.enable {
+    config = lib.mkIf config.MyCore.security.hardenSandboxing.enable {
 
         # AppArmour
 

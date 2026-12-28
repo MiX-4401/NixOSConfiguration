@@ -1,5 +1,5 @@
 {
-    description = "Multi-Host Modular System Configurations";
+    description = "Multi-Host Modular System Configurations for 26.11";
     
     inputs = {
 
@@ -8,8 +8,8 @@
         ###################
 
         # NixOS nixpkgs contains: Software packages, helper libraries
-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-        nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+        nixpkgs.url         = "github:NixOS/nixpkgs/nixos-26.11";
+        nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
         # Noctalia contains: Premade desktop environment
         noctalia.url = "github:noctalia-dev/noctalia";
@@ -25,16 +25,15 @@
         disko.inputs.nixpkgs.follows = "nixpkgs";
 
         # Home manager contains: Software helper libraries for ~/.config and ~/ management
-        home-manager.url = "github:nix-community/home-manager/release-26.11";
-        home-manager.inputs.nixpkgs.follows = "nixpkgs";
+        homeManager.url = "github:nix-community/home-manager/release-26.11";
+        homeManager.inputs.nixpkgs.follows = "nixpkgs";
 
         # Lanzaboote contains: Herlper libraries for enabling secureboot systems
         lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
         lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
 
         # NixFlatpak contains: Software helper for declaritive Flatpak management (used for Bottles)
-        # nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-        flatpaks.url = "github:in-a-dil-emma/declarative-flatpak/latest";
+        # flatpaks.url = "github:in-a-dil-emma/declarative-flatpak/latest";
 
         #######################
         # Additional software #
@@ -43,54 +42,42 @@
         # Browser Zen
         zen-browser.url = "github:youwen5/zen-browser-flake";
         zen-browser.inputs.nixpkgs.follows = "nixpkgs";
-    
-        # Mediplayer PsySonic
-        psysonic-mediaplayer = {
-            type = "git";
-            url = "https://github.com/Psysonic/psysonic";
-            rev = "d42c426e69b669bd597f953b36869c41be93ba08";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
     };
 
-    outputs = inputs@{ self, nixpkgs, home-manager, disko, lanzaboote, noctalia, flatpaks, ... }:
+    outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, homeManager, disko, lanzaboote, noctalia, flatpaks, ... }:
     let
-        # Import my custom lib functions
+        # Set default packages
         system = "x86_64-linux";
-        pkgs = import nixpkgs { system = "x86_64-linux"; };
-        myLib = import ./Lib/moduleBundle.nix { inherit inputs; };
+        pkgs            = import nixpkgs            { inherit system; config.allowUnfree = true; };     # Incorporate stable Nix packages
+        pkgsUnstable    = import nixpkgsUnstable    { inherit system; config.allowUnfree = true; };     # Incorporate unstable Nix packages
     in { 
         
-        # Devopment shells
+        ######################
+        # Development Shells #
+        ######################
+
         devShells.${system} = {
-            forensics = import ./Modules/Shells/Forensics/default.nix { inherit pkgs; };                # nix develop .#forensics Forensics development shell
-            troubleshooting = import ./Modules/Shells/Troubleshooting/default.nix { inherit pkgs; };    # nix develop .#troubleshooting Troubleshooting shell
+            forensics       = import ./Modules/Shells/Forensics/default.nix         { inherit pkgs; };    # nix develop .#forensics         Forensics development shell
+            troubleshooting = import ./Modules/Shells/Troubleshooting/default.nix   { inherit pkgs; };    # nix develop .#troubleshooting   Troubleshooting shell
         };
 
-        # Hosts
+        ##########
+        # Hosts  #
+        ##########
         
-        # My general use, gaming desktop
-        nixosConfigurations.ejdesktop = myLib.mkHost {    # Uses my custom mkHost function to take care of boilerplate
-            hostname = "ejdesktop";
-            username = "ejradford";
-            system = system;
-            modules = [ ./Hosts/ejdesktop/V1/configuration.nix ];
-            specialArgs = { };
+        # My desktop configuration
+        nixosConfigurations.ejdesktop = nixpkgs.lib.nixosSystem {
+            inherit system;
+            specialArgs = { inherit inputs pkgsUnstable; username = "ejradford"; hostname = "ejdesktop"; };
+            modules = [ ./Hosts/ejdesktop/V1/configuration.nix ];  # System impacting modules are imported here. Other modules are imported lazely elsewhere
         };
 
-        # My general use, office laptop
-        nixosConfigurations.ejlaptop = myLib.mkHost {    # Uses my custom mkHost function to take care of boilerplate
-            hostname = "ejlaptop";
-            username = "ejradford";
-            system = system;
-            modules = [ ./Hosts/ejlaptop/V1/configuration.nix disko.nixosModules.disko ];
-            specialArgs = { };
+        # My laptop configuration
+        nixosConfigurations.ejlaptop = nixpkgs.lib.nixosSystem {
+            inherit system;
+            specialArgs = { inherit inputs pkgsUnstable; username = "ejradford"; hostname = "ejlaptop"; };
+            modules = [ ./Hosts/ejlaptop/V1/configuration.nix ];
         };
 
-        # Anything else
-
-        # ...
-
-        #
     };
 }

@@ -1,7 +1,7 @@
 { lib, config, ... }:
 
 {
-    options.core.system.security.hardenRoot = {
+    options.MyCore.security.hardenRoot = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = false;
@@ -10,7 +10,7 @@
     };
 
     # Hardening root settings
-    config = lib.mkIf config.core.system.security.hardenRoot.enable {
+    config = lib.mkIf config.MyCore.security.hardenRoot.enable {
         
         # Disable root account by providing an unvalid hash
         users.users.root.hashedPassword = "!";

@@ -49,7 +49,7 @@ let
     };
 
 in {
-    options.core.system.security.hardenServices = {
+    options.MyCore.security.hardenServices = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = true;
@@ -63,9 +63,9 @@ in {
         };
     };
 
-    config = lib.mkIf config.core.system.security.hardenServices.enable {
+    config = lib.mkIf config.MyCore.security.hardenServices.enable {
         systemd.services = lib.genAttrs
-            config.core.system.security.hardenServices.services (_: {
+            config.MyCore.security.hardenServices.services (_: {
                 serviceConfig = templateBaseline;
             }
         );

@@ -1,7 +1,7 @@
 { pkgs, lib, config, ... }:
 
 {
-    options.core.system.security.hardenSandboxing = {
+    options.MyCore.security.hardenSandboxing = {
 
         # Firejail sandboxing
         apparmour.enable = lib.mkOption {

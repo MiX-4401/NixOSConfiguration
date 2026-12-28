@@ -2,7 +2,7 @@
 
 {
 
-    options.core.system.security.hardenOpenSSH = {
+    options.MyCore.security.hardenOpenSSH = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = false;
@@ -27,15 +27,15 @@
 
         # SSH settings
         services.openssh = {
-            enable = config.core.system.security.hardenOpenSSH.enable;
-            ports = config.core.system.security.hardenOpenSSH.ports;
+            enable = config.MyCore.security.hardenOpenSSH.enable;
+            ports = config.MyCore.security.hardenOpenSSH.ports;
 
             
-            settings = lib.mkIf (config.core.system.security.hardenOpenSSH.harden) {
+            settings = lib.mkIf (config.MyCore.security.hardenOpenSSH.harden) {
                 PasswordAuthentication = false;
                 PermitRootLogin = "no";
             }; 
-            extraConfig = lib.mkIf (config.core.system.security.hardenOpenSSH.harden) ''
+            extraConfig = lib.mkIf (config.MyCore.security.hardenOpenSSH.harden) ''
                 AllowTcpForwarding yes
                 X11Forwarding no
                 AllowAgentForwarding no

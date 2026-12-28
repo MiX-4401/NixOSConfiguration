@@ -1,0 +1,56 @@
+MyCore										# NixOS modules
+	security
+		sudo
+			bool harden							# Enable hardening of sudo
+		ssh
+			bool enable							# Enable the OpenSSH daemon
+			bool harden							# Harden the OpenSSH daemon	
+			list ports							# list certain ports for access over ssh
+		root
+			bool harden							# Enable the hardening of the root user account
+		firewall
+			bool enable							# Enable firewall settings
+			list allowedTCPPorts				# List certain allowed TCP ports
+			list allowedUDPPorts				# List certain allowed UDP ports
+		services
+			bool harden							# Harden systemd service units
+			list services						# List of services to include in the baseline - generally safe to insert services here and provides better copmatibiliy 
+		networking
+			bool harden							# Enable the hardening of network services and drivers 
+			bool rotateEthernetMacAddress		# Enable rotating mac addresses for the eth interface
+		pam
+			bool harden							# Enable the hardening of PAM
+		ports	
+			bool harden							# Enable the hardening of devices ports
+	nix
+		updates
+			int downloadBufferSize				# Set size of the download buffer for nix updates and package installs (bytes)
+		garbageCollection
+			bool enable							# Enable automatic garbage collection cleanup of Nix
+			str period							# Set the period for automatic garbage collection cleanup (exmaple: daily, weekly, monthly)
+	nixos
+RE		hibernation								# Requires noctalia.idleController.enable to be set to 'true'
+RE			bool enable
+RE			str hibernateDevice
+RE			str hibernateAfter
+		printing
+			bool enable							# Enable printing support
+			bool allowAutoDiscovery				# Enable auto discovery of printers
+			listOf pkgs drivers					# Install printer firmware from a list of Nix packages
+			listOf attr printers				# Set a list of known printers [ {} ] - hardware.printers.ensurePrinters
+			
+	misc
+		gaming					
+			bool enable							# Enable mygood gaming support
+		wallpaper
+			str filename						# Set wallpaper as a filename
+		virtualisation
+			bool enable							# Enable mygood virtualisation support
+			bool enableGPUPassthroughSupport	# Enable mygood GPU passthrough drivers at boot for fully sick virtualisation
+
+	shells
+		forensics		
+			bool enable							# Development shell for forensics tools
+		troubleshoot	
+			bool enable							# Development shell for troubleshooting tools						
+

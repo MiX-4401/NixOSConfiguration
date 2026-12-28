@@ -1,0 +1,25 @@
+noctalia
+	other
+		defaultApplications
+			str browser						# Set default browser - example: "zen.desktop"											
+	bundles
+		extra
+			bool enable						# Enable tools and other packages that are useless and kinda enjoyable to have :P
+		gaming
+			bool enable						# Enable tools and other packages for a streamline gaming experiance
+		laptop
+			bool enable						# Enable tools and other packages for laptops
+		office
+			bool enable						# Enable tools and other packages for a streamline office experiance
+		social
+			bool enable						# Enable tools and other packages for a streamline social experiance
+		desktop
+			bool enable						# Enable tools and other packages for a streamline desktop experiance
+		troubleshooting
+			bool enable						# Enable tools and other packages for a advanced troubleshooting experiance
+	packages
+		hyprland
+			float sensitivity				# Set Hyprland mouse sensitivity
+			float scrollFactor				# Set Hyprland mouse scroll factori
+			str layout						# Set Hyprland window layout
+			list monitors					# Set Hyprland monitors and their configration - example [ { output = "HDMI-A1"; mode = "preferred"; position = "auto"; scale = 1.0; }];

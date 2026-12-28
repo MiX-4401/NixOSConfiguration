@@ -1,7 +1,7 @@
 { lib, config, ... }:
 
 {
-    options.core.system.security.hardenNetwork = {
+    options.MyCore.security.hardenNetwork = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = false;
@@ -15,7 +15,7 @@
         };
     };
 
-    config = lib.mkIf config.core.system.security.hardenNetwork.enable {
+    config = lib.mkIf config.MyCore.security.hardenNetwork.enable {
 
         # Disable unused network kernel modules
         boot.blacklistedKernelModules = [ 
@@ -30,7 +30,6 @@
         systemd.services.NetworkManager = {
             serviceConfig = {
                 NoNewPrivileges = true;
-                PrivateTmp = true;
                 ProtectSystem = "full";
                 ProtectHome = true;
                 RestrictSUIDSGID = true;
@@ -45,7 +44,7 @@
 
             
             # Randomise MAC address
-            ethernet.macAddress = if config.core.system.security.hardenNetwork.rotateEthernetMacAddress then "random" else "preserve"; 
+            ethernet.macAddress = if config.MyCore.security.hardenNetwork.rotateEthernetMacAddress then "random" else "preserve"; 
             wifi.macAddress = "random";
 
             # Logging

@@ -1,7 +1,7 @@
 { config, lib, ... }:
 
 {
-    options.core.system.security.hardenUSB = {
+    options.MyCore.security.hardenUSB = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = false;
@@ -15,8 +15,8 @@
 
     config = {
         services.usbguard = {
-            enable = config.core.system.security.hardenUSB.enable;
-            rules = config.core.system.security.hardenUSB.rules;
+            enable = config.MyCore.security.hardenUSB.enable;
+            rules = config.MyCore.security.hardenUSB.rules;
         };
     };
 }

@@ -1,7 +1,7 @@
 { lib, config, ... }:
 
 {
-    options.core.system.security.hardenAuditing = {
+    options.MyCore.security.hardenAuditing = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = true;
@@ -16,7 +16,7 @@
     };
 
     # Hardening firewall settings
-    config = lib.mkIf config.core.system.security.hardenAuditing.enable {
+    config = lib.mkIf config.MyCore.security.hardenAuditing.enable {
         
         services.journald.audit = true;
         security.auditd.enable = true;

@@ -1,7 +1,7 @@
 { pkgs, lib, config, ... }:
 
 {
-    options.core.system.nixos.printing = {
+    options.MyCore.nixos.printing = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = false;
@@ -27,21 +27,21 @@
         };
     };
 
-    config = lib.mkIf config.core.system.nixos.printing.enable {
+    config = lib.mkIf config.MyCore.nixos.printing.enable {
         
         # Printing
         services.printing = {
             enable = true;
             cups-pdf.enable = true;
-            drivers = with pkgs; [cups-filters cups-browsed] ++ config.core.system.nixos.printing.drivers;
+            drivers = with pkgs; [cups-filters cups-browsed] ++ config.MyCore.nixos.printing.drivers;
         };
 
         hardware.printers = {
-            ensurePrinters = config.core.system.nixos.printing.printers;
+            ensurePrinters = config.MyCore.nixos.printing.printers;
         };
 
         # Autodiscovery services
-        services.avahi = lib.mkIf config.core.system.nixos.printing.allowAutoDiscovery {
+        services.avahi = lib.mkIf config.MyCore.nixos.printing.allowAutoDiscovery {
             enable = true;
             nssmdns4 = true;
             openFirewall = true;

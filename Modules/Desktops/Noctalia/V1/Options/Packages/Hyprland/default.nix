@@ -7,25 +7,25 @@
 {
 
     options = {
-        desktop.packages.hyprland.sensitivity = lib.mkOption {
+        noctalia.packages.hyprland.sensitivity = lib.mkOption {
             type = lib.types.float;
             default = -1.0;
             description = "Mouse and touchpad sensitivity";
         };
 
-        desktop.packages.hyprland.scrollFactor = lib.mkOption {
+        noctalia.packages.hyprland.scrollFactor = lib.mkOption {
             type = lib.types.float;
             default = 1.0;
             description = "Mouse and touchpad scroll factor";
         };
 
-        desktop.packages.hyprland.monitors = lib.mkOption {
+        noctalia.packages.hyprland.monitors = lib.mkOption {
             type = lib.types.listOf lib.types.attrs;
             default = [ { output = "auto"; mode = "preferred"; position = "auto"; scale = 1.0; }];
             description = "Monitor settings";
         };
 
-        desktop.packages.hyprland.layout = lib.mkOption {
+        noctalia.packages.hyprland.layout = lib.mkOption {
             type = lib.types.str;
             default = "dwindle";
             description = "Hypland layout (dwindle, master, ...)";
@@ -54,20 +54,20 @@
             settings = {
                 
                 # Monitors settings
-                monitor = config.desktop.packages.hyprland.monitors;
+                monitor = config.noctalia.packages.hyprland.monitors;
 
                 # Layout settings
-                config.general.layout = config.desktop.packages.hyprland.layout;
+                config.general.layout = config.noctalia.packages.hyprland.layout;
 
                 # Inputs settings
                 config.input = {
 
                     # Mouse settings
-                    sensitivity = config.desktop.packages.hyprland.sensitivity;
-                    scroll_factor = config.desktop.packages.hyprland.scrollFactor;
+                    sensitivity = config.noctalia.packages.hyprland.sensitivity;
+                    scroll_factor = config.noctalia.packages.hyprland.scrollFactor;
                     
                     # Touchpad settings
-                    touchpad.scroll_factor = config.desktop.packages.hyprland.scrollFactor;
+                    touchpad.scroll_factor = config.noctalia.packages.hyprland.scrollFactor;
                 };
             };
         };

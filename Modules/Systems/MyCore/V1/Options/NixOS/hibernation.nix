@@ -2,7 +2,7 @@
 
 {
 
-    options.core.system.nixos.hibernation = {
+    options.MyCore.nixos.hibernation = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = false;
@@ -22,14 +22,14 @@
     };
 
 
-    config = lib.mkIf config.core.system.nixos.hibernation.enable {
+    config = lib.mkIf config.MyCore.nixos.hibernation.enable {
         
         # Enable hibernation and suspend options
         powerManagement.enable = true;
 
         # Hibernate device to resume from 
-        swapDevices = [{ device = config.core.system.nixos.hibernation.hibernateDevice; }]; 
-        boot.resumeDevice = config.core.system.nixos.hibernation.hibernateDevice;
+        swapDevices = [{ device = config.MyCore.nixos.hibernation.hibernateDevice; }]; 
+        boot.resumeDevice = config.MyCore.nixos.hibernation.hibernateDevice;
 
         # Basic sleep & hibernation settings
         systemd.sleep.settings.Sleep = {
@@ -43,7 +43,7 @@
             SuspendState = "mem";   # Either 'mem' or 'freeze' for a deepsleep
 
             # Hibernation timeout
-            HibernateDelaySec = config.core.system.nixos.hibernation.hibernateAfter;
+            HibernateDelaySec = config.MyCore.nixos.hibernation.hibernateAfter;
         };
         
         # # Pulled from https://wiki.nixos.org/wiki/Power_Management#Hibernation (I do not know how it works)
