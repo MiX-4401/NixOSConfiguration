@@ -1,0 +1,40 @@
+TODO: Move to Noctalia
+TODO: Look into Bubble wrap with Noctalia setting launch_apps_custom_command (https://docs.noctalia.dev/noctalia/v5.8.0/configuration/general/)
+TODO: Harden Noctalia with [storage] shell settings (https://docs.noctalia.dev/noctalia/v5.8.0/configuration/general/)
+TODO: Diskos disk partitioning w/ LUKs encryption
+TODO: Git hardening
+TODO: Master key USB
+ > Bootloader
+ > LUKs decryption key
+ > Password login as 2FA [done]
+ > Sudo login as 2FA [done]
+TODO: BTRFS filesystem
+
+BUG:
+FIXME: ejdesktop host virtulisation not seemlessly returning back to Linux
+
+Future possibilites: 
+NixOS Impermanence: Make / dir ephemeral (reset at boot)
+[not useful] NixOS Homepage: Custom dashboard with widget support (gamedig, navidome, time&date, (Glances, Resources), Greeting, Logo, (Open-Meteo, OpenWeatherMap), Search)
+NixOS lanzaboote: Secure boot support
+NixOS Agenix: Better secret management
+[not useful] NixOS Plymouth: Animated boot
+NixOS Borg: Timeshift equivilent - should be better on storage (https://nixos.org/manual/nixos/stable/#module-borgbase)
+BTRFS filesystem
+ISOify NixOS with nix-generators
+
+security 
+
+* systemd global attibutes to set - This is a ridiciclous task to setup, however I have built the bones to allow this to happen
+umask = 777
+privateTmp = true
+privateUsers = true
+protectProc = "invisable"
+ProtectSystem= either true or "full" or "strict"  
+PrivateTmp= either true or "disconnected"
+ProtectHome= either true or "read-only" or "tmpfs"
+NoNewPrivileges= true
+NoNewPrivileges= 
+
+https://github.com/NixOS/nixpkgs/blob/8aa75139ccb0137fe157d353bb9fc56ac18f3aba/nixos/modules/profiles/hardened.nix
+https://github.com/rti/nixwrap
