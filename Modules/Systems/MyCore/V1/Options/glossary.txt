@@ -23,6 +23,7 @@ MyCore											# NixOS modules
 			bool harden							# Enable the hardening of PAM
 		ports	
 			bool harden							# Enable the hardening of devices ports
+			bool rules							# List of rules devleoped by usbguard ZSH: usbguard generate-policy 
 	nix
 		updates
 			int downloadBufferSize				# Set size of the download buffer for nix updates and package installs (bytes)

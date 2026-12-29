@@ -4,7 +4,7 @@
 
     # Import HomeManager libraries
     imports = [
-        inputs.home-manager.nixosModules.home-manager                                           # Import Homemanager
+        inputs.homeManager.nixosModules.home-manager                                           # Import Homemanager
         (lib.mkAliasOptionModule [ "noctalia" ] [ "home-manager" "users" username "noctalia" ]) # Create bridge between NixOS options and self defined modules under the HomeManager scope
     ];
 

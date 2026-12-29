@@ -27,7 +27,7 @@
         };
     };
 
-    config = lib.mkIf config.MyCore.security.firewall.enable = {
+    config = lib.mkIf config.MyCore.security.firewall.enable {
         
         # Enable firewall via nftables
         networking.nftables.enable = true;     # Set nftables to the preferred firewall backend

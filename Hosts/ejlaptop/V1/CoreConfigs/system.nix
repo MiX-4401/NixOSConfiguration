@@ -1,30 +1,31 @@
 { config, ... }:
 
 {
-    # MyCore.security options
-    config.MyCore.security.hardenSudo.enable = false;
-    config.MyCore.security.hardenOpenSSH.enable = true;
-    config.MyCore.security.hardenOpenSSH.harden = false;
-    config.MyCore.security.hardenRoot.enable = false;
-    config.MyCore.security.hardenFirewall.enable = false;
-    # config.MyCore.security.hardenServices.enable = false;
-    # config.MyCore.security.hardenServices.services = [ "sshd" "cups" ]; #"nscd" 
-    config.MyCore.security.hardenPam.enable = false;
-    config.MyCore.security.hardenNetwork.enable = false;
-    config.MyCore.security.hardenUSB.enable = false;
-    config.MyCore.security.hardenUSB.rules = '''';
-    
-    # MyCore.nix options
-    config.MyCore.nix.allowUnfreeSoftware = true;
-    
-    # MyCore.misc options
-    config.MyCore.misc.wallpaper.filename = "rainworld12.png";
+    config.MyCore.security.sudo.harden = false;
+    config.MyCore.security.ssh.enable = true;
+    config.MyCore.security.ssh.harden = false;
+    config.MyCore.security.root.harden = false;
+    config.MyCore.security.firewall.enable = false;
+    config.MyCore.security.firewall.superharden = false;
+    config.MyCore.security.allowedTCPPorts = [];
+    config.MyCore.security.allowedUDPPorts = [];
+    config.MyCore.security.services.harden = false;
+    config.MyCore.security.services.services = [];
+    config.MyCore.security.networking.harden = false;
+    config.MyCore.security.rotateMacAddress = false;
+    config.MyCore.security.pam.harden = false;
+    config.MyCore.security.ports.harden = false;
+    config.MyCore.security.ports.rules = "";
+    # config.MyCore.nix.updates.downloadBufferSize = 
+    config.MyCore.nix.garbageCollection.enable = false; 
+    config.MyCore.nix.garbageCollection.period = "weekly";
+    config.MyCore.nixos.printing.enable = false;
+    config.MyCore.nixos.printing.allowAutoDiscovery = false;
+    # config.MyCore.nixos.printing.drivers = [];
+    # config.MyCore.nixos.printing.printers = [];
     config.MyCore.misc.gaming.enable = false;
-
-    # MyCore.nixos options
-    config.MyCore.nixos.garbageCollection.enable = true;
-    config.MyCore.nixos.garbageCollection.period = "daily";
-    config.MyCore.nixos.osVersion = "26.11";
-    config.MyCore.nixos.hostname = "ejlaptop";
+    config.MyCore.misc.gaming.enableModrinth = false;
+    config.MyCore.misc.wallpaper = "";
+    config.MyCore.misc.virtualisation.enable = false;
+    config.MyCore.misc.virtualisation.enableGPUPassthroughSupport = false;
 }
-

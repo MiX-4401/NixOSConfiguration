@@ -68,7 +68,7 @@ in {
         }; 
     };
 
-    config = lib.mkIf config.MyCore.security.services.harden = {
+    config = lib.mkIf config.MyCore.security.services.harden {
         systemd.services = lib.genAttrs ( config.MyCore.security.services.services ++ applicableServices ) (name: { serviceConfig = lib.mkMerge [ baseline ]; });
     };
 }
