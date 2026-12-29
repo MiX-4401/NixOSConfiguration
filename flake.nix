@@ -68,14 +68,14 @@
         # My desktop configuration
         nixosConfigurations.ejdesktop = nixpkgs.lib.nixosSystem {
             inherit system;
-            specialArgs = { inherit inputs pkgsUnstable; username = "ejradford"; hostname = "ejdesktop"; };
+            specialArgs = { inherit inputs pkgs pkgsUnstable; username = "ejradford"; hostname = "ejdesktop"; };
             modules = [ ./Hosts/ejdesktop/V1/configuration.nix ];  # System impacting modules are imported here. Other modules are imported lazely elsewhere
         };
 
         # My laptop configuration
         nixosConfigurations.ejlaptop = nixpkgs.lib.nixosSystem {
             inherit system;
-            specialArgs = { inherit inputs pkgsUnstable; username = "ejradford"; hostname = "ejlaptop"; };
+            specialArgs = { inherit inputs pkgs pkgsUnstable; username = "ejradford"; hostname = "ejlaptop"; };
             modules = [ ./Hosts/ejlaptop/V1/configuration.nix disko.nixosModules.disko];
         };
 

@@ -14,7 +14,7 @@
     nix.settings.experimental-features = [ "nix-command" "flakes" ];                    # Enable flake commands
     networking.hostName = hostname;                                                     # Set hostname
     system.stateVersion = "26.11";                                                      # Set NixOS version
-    nixpkgs.config.allowUnfree = true;
+    # nixpkgs.config.allowUnfree = true;
     environment.extraInit = "umask 0077";                                               # Set default permissions for new files/folders
     security.loginDefs.settings.UMASK = "077";
     
