@@ -1,0 +1,28 @@
+noctalia
+	other
+		defaultApplications
+			str browser						# Set default browser - example: "zen.desktop"											
+	bundles
+		extra
+			bool enable						# Enable tools and other packages that are useless and kinda enjoyable to have :P
+		gaming
+			bool enable						# Enable tools and other packages for a streamline gaming experience
+			bool games						# Install some fun games
+		office
+			bool enable						# Enable tools and other packages for a streamline office experience
+		social
+			bool enable						# Enable tools and other packages for a streamline social experience
+		desktop
+			bool enable						# Enable tools and other packages for a streamline desktop experience
+		troubleshooting
+			bool enable						# Enable tools and other packages for a advanced troubleshooting experience
+	packages
+		hyprland
+			float sensitivity				# Set Hyprland mouse sensitivity
+			float scrollFactor				# Set Hyprland mouse scroll factori
+			list monitors					# Set Hyprland monitors and their configration - example [ { output = "HDMI-A1"; mode = "preferred"; position = "auto"; scale = 1.0; }];
+			str layout						# Set Hyprland window layout
+		git
+			bool enable						# Enable git
+			str username					# Set the username for git (required)
+			str email						# Set the email address for git (required)

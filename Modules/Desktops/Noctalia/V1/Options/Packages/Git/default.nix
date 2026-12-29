@@ -1,29 +1,29 @@
 { lib, config, ... }:
 
 {
-    options = {
-        noctalia.packages.git.enable = lib.mkOption {
+    options.noctalia.packages.git = {
+        enable = lib.mkOption {
             type = lib.types.bool;
-            default = true;
+            default = false;
             description = "Enable Git";
         };
 
-        noctalia.packages.git.username = lib.mkOption {
+        username = lib.mkOption {
             type = lib.types.str;
             default = "myusername";
             description = "Username to sign git";
         };
 
-        noctalia.packages.git.email = lib.mkOption {
+        email = lib.mkOption {
             type = lib.types.str;
             default = "myemail@gmail.com";
             description = "Email to sign git to";
         };
     };
 
-    config = {
+    config = lib.mkIf config.noctalia.packages.git.enable {
         programs.git = {
-            enable = config.noctalia.packages.git.enable;
+            enable = true;
             settings = {
                 user.name = config.noctalia.packages.git.username;
                 user.email = config.noctalia.packages.git.email;

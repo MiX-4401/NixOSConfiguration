@@ -1,4 +1,4 @@
-MyCore										# NixOS modules
+MyCore											# NixOS modules
 	security
 		sudo
 			bool harden							# Enable hardening of sudo
@@ -10,6 +10,7 @@ MyCore										# NixOS modules
 			bool harden							# Enable the hardening of the root user account
 		firewall
 			bool enable							# Enable firewall settings
+			bool superharden					# Harden the firewall settings
 			list allowedTCPPorts				# List certain allowed TCP ports
 			list allowedUDPPorts				# List certain allowed UDP ports
 		services
@@ -17,7 +18,7 @@ MyCore										# NixOS modules
 			list services						# List of services to include in the baseline - generally safe to insert services here and provides better copmatibiliy 
 		networking
 			bool harden							# Enable the hardening of network services and drivers 
-			bool rotateEthernetMacAddress		# Enable rotating mac addresses for the eth interface
+			bool rotateMacAddress			    # Enable rotating mac addresses for the interfaces
 		pam
 			bool harden							# Enable the hardening of PAM
 		ports	
@@ -42,6 +43,7 @@ RE			str hibernateAfter
 	misc
 		gaming					
 			bool enable							# Enable mygood gaming support
+			bool enableModrinth					# Enable support for Modrinth
 		wallpaper
 			str filename						# Set wallpaper as a filename
 		virtualisation

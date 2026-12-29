@@ -1,21 +1,21 @@
 { lib, config, ... }:
 
 {
-    options.MyCore.security.hardenNetwork = {
-        enable = lib.mkOption {
+    options.MyCore.security.networking = {
+        harden = lib.mkOption {
             type = lib.types.bool;
             default = false;
             description = "Enable hardening of the network protocol";
         };
 
-        rotateEthernetMacAddress = lib.mkOption {
+        rotateMacAddress = lib.mkOption {
             type = lib.types.bool;
             default = false;
-            description = "Enable rotation of ethernet mac address";
+            description = "Enable rotation of network devices mac addresses";
         };
     };
 
-    config = lib.mkIf config.MyCore.security.hardenNetwork.enable {
+    config = lib.mkIf config.MyCore.security.networking.harden {
 
         # Disable unused network kernel modules
         boot.blacklistedKernelModules = [ 
@@ -33,6 +33,7 @@
                 ProtectSystem = "full";
                 ProtectHome = true;
                 RestrictSUIDSGID = true;
+                PrivateTmp = true;
             };
         };
 
@@ -44,8 +45,8 @@
 
             
             # Randomise MAC address
-            ethernet.macAddress = if config.MyCore.security.hardenNetwork.rotateEthernetMacAddress then "random" else "preserve"; 
-            wifi.macAddress = "random";
+            ethernet.macAddress = if config.MyCore.security.networking.rotateEthernetMacAddress then "random" else "preserve"; 
+            wifi.macAddress = if config.MyCore.security.networking.rotateEthernetMacAddress then "random" else "preserve";
 
             # Logging
             logLevel = "TRACE";

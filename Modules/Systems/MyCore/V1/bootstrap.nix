@@ -70,6 +70,7 @@
     # System packages
     environment.systemPackages = with pkgs; [                                                       # Install default software
         ncdu            # Filesystem size viewer (like WizTree)
+        tree            # Filesystem utility (another one)
         brightnessctl   # Screen brightness controls 
         dosfstools      # DOS file system libraries
         ntfs3g          # DOS file system libraries
@@ -79,8 +80,8 @@
         zstd            # .zstd tools
         gnutar          # .tar tools
         usbutils        # Usb utility tools           
-        sbctl           # Secure boot utilities
-    ];
+        sbctl           # Secure boot utilities 
+    ];  
 
     programs = {                                                                                    # Install default software
         zsh.enable = true;      # CLI shell

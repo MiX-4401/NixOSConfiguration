@@ -2,10 +2,8 @@
 
 {
     imports = [ 
-        ./garbageCollection.nix
         ./hostname.nix
-        ./osVersion.nix
-        ./hibernation.nix
+        # ./hibernation.nix To be rebuilt
         ./printing.nix
     ];
 }

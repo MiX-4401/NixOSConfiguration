@@ -33,9 +33,16 @@
             };
         };
 
-        virtualisation.spiceUSBRedirection = {     # USB passthrough
+        # Enable USB passthrough
+        virtualisation.spiceUSBRedirection = {
             enable = true;
         };
+        
+        # Install required dependancies
+        environment.systemPackages = with pkgs; [
+            dmidecode
+            OVMF
+        ];
 
         # Set custom boot parametres for additional support
         # Enables GPU passthrough support for AMD cards
@@ -53,12 +60,5 @@
                 "vfio_iommu_type1"
             ];
         };
-
-        environment.systemPackages = with pkgs; [
-            dmidecode
-            OVMF
-            # dnsmasq
-            # iptables
-        ];
     };
 }

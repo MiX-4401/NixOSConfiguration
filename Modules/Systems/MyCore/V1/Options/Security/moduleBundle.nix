@@ -2,16 +2,15 @@
 
 {
     imports = [
-        ./hardenFirewall.nix
-        ./hardenOpenSSH.nix
-        ./hardenRoot.nix
-        ./hardenSudo.nix
-        # ./hardenSandboxing.nix
-        ./hardenNetwork.nix
-        ./hardenServices.nix
-        ./hardenPam.nix
-        ./hardenUsb.nix
-        ./hardenAuditing.nix
-        ./hardenSandboxing.nix
+        ./firewall.nix
+        ./ssh.nix
+        ./root.nix
+        ./sudo.nix
+        ./networking.nix
+        ./services.nix
+        ./pam.nix
+        ./ports.nix
+        # ./auditing.nix    To be re-built
+        # ./sandboxing.nix  To be re-built
     ];
 }

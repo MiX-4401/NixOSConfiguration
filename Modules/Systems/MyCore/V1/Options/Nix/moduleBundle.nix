@@ -2,8 +2,7 @@
 
 {
     imports = [
-        ./allowUnfreeSoftware.nix
-        ./downloadBufferSize.nix
-        ./flatpak.nix
+        ./updates.nix
+        ./garbageCollection.nix
     ];
 }

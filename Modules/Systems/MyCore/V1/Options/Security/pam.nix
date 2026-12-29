@@ -2,15 +2,15 @@
 
 {
 
-    options.MyCore.security.hardenPam = {
-        enable = lib.mkOption {
+    options.MyCore.security.pam = {
+        harden = lib.mkOption {
             type = lib.types.bool;
             default = true;
             description = "Enable PAM hardening";
         }; 
     };
     
-    config = {
+    config = lib.mkIf config.MyCore.security.pam.harden {
         
         # Increase hashing rounds
         security.loginDefs.settings = {

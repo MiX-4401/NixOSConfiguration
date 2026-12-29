@@ -6,26 +6,26 @@
 
 {
 
-    options = {
-        noctalia.packages.hyprland.sensitivity = lib.mkOption {
+    options.noctalia.packages.hyprland = {
+        sensitivity = lib.mkOption {
             type = lib.types.float;
             default = -1.0;
             description = "Mouse and touchpad sensitivity";
         };
 
-        noctalia.packages.hyprland.scrollFactor = lib.mkOption {
+        scrollFactor = lib.mkOption {
             type = lib.types.float;
             default = 1.0;
             description = "Mouse and touchpad scroll factor";
         };
 
-        noctalia.packages.hyprland.monitors = lib.mkOption {
+        monitors = lib.mkOption {
             type = lib.types.listOf lib.types.attrs;
             default = [ { output = "auto"; mode = "preferred"; position = "auto"; scale = 1.0; }];
             description = "Monitor settings";
         };
 
-        noctalia.packages.hyprland.layout = lib.mkOption {
+        layout = lib.mkOption {
             type = lib.types.str;
             default = "dwindle";
             description = "Hypland layout (dwindle, master, ...)";
@@ -34,13 +34,13 @@
 
     config = {
 
-        # Source files
+        # Import configs
         home.file."/.config/hypr/Configs/" = {
             source = ./Configs;
             recursive = true;
         };
 
-        # Hyprland sources
+        # Configure Hyprland 
         wayland.windowManager.hyprland = {
             enable = true;
             configType = "lua";

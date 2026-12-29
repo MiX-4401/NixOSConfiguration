@@ -1,10 +1,12 @@
 { lib, config, pkgs, ... }:
 
 {
-    options.noctalia.bundles.troubleshooting.enable = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Set the package bundle containing software relating to troubleshooting";
+    options.noctalia.bundles.troubleshooting = {
+        enable = lib.mkOption {
+            type = lib.types.bool;
+            default = false;
+            description = "Set the package bundle containing software relating to troubleshooting";
+        };
     };
 
     config = lib.mkIf config.noctalia.bundles.troubleshooting.enable {

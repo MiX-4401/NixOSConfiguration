@@ -1,10 +1,12 @@
 { lib, config, ... }:
 
 {
-    options.noctalia.other.defaultApplications.browser = lib.mkOption {
-        type = lib.types.str;
-        default = "zen.desktop";
-        description = "Set the default browser";
+    options.noctalia.other.defaultApplications = {
+        browser = lib.mkOption {
+            type = lib.types.str;
+            default = "zen.desktop";
+            description = "Set the default browser";
+        };
     };
 
     config = {

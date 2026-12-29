@@ -6,6 +6,6 @@
         ./Hyprland
         ./Kitty
         ./Git
-        ./Flatpak
+        # ./Flatpak # Disabling this for now
     ];
 }

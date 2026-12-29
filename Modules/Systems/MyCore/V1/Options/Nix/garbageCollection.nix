@@ -1,7 +1,7 @@
 { lib, config, ... }:
 
 {
-    options.MyCore.nixos.garbageCollection = {
+    options.MyCore.nix.garbageCollection = {
         enable = lib.mkOption {
             type = lib.types.bool;
             default = true;
@@ -19,8 +19,8 @@
 
         # Garbage collection
         nix.gc = {
-            automatic = config.MyCore.nixos.garbageCollection.enable;
-            dates = config.MyCore.nixos.garbageCollection.period;
+            automatic = config.MyCore.nix.garbageCollection.enable;
+            dates = config.MyCore.nix.garbageCollection.period;
             options = "--delete-older-than 14d";
         };
     };
