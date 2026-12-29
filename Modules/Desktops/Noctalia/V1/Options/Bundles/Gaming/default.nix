@@ -15,20 +15,24 @@
         };
     };
 
-    config = {
+    config = lib.mkMerge [
+        {
 
-        # Install support for games
-        home.packages = lib.mkIf config.noctalia.bundles.gaming.enable [
-            wineWow64Packages.full      # Wine support
-            winetricks                  # Wine support
-        ];  
+            # Install support for games
+            home.packages = lib.mkIf config.noctalia.bundles.gaming.enable [
+                wineWow64Packages.full      # Wine support
+                winetricks                  # Wine support
+            ];  
+        }
 
         # Install games
-        home.packages = lib.mkIf config.noctalia.bundles.gaming.games [
-            modrinth-app                # Minecraft client
-            sauerbraten                 # Awesome game
-            mindustry                   # Another awesome game
-            supertuxkart                # Another other awesome game
-        ];  
-    };
+        (lib.mkIf config.noctalia.bundles.gaming.games {
+            home.packages =  [
+                modrinth-app                # Minecraft client
+                sauerbraten                 # Awesome game
+                mindustry                   # Another awesome game
+                supertuxkart                # Another other awesome game
+            ];
+        })
+    ];  
 }

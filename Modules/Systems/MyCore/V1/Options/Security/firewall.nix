@@ -43,8 +43,8 @@
             allowedUDPPorts = config.MyCore.security.firewall.allowedUDPPorts ++ [ ];
 
             # Superharden
-            networking.firewall.allowPing = config.MyCore.security.firewall.superharden;
-            networking.firewall.checkReversePath = if config.MyCore.security.firewall.superharden then "scrict" else "loose";
+            allowPing = config.MyCore.security.firewall.superharden;
+            checkReversePath = if config.MyCore.security.firewall.superharden then "scrict" else "loose";
         };
     };
 }

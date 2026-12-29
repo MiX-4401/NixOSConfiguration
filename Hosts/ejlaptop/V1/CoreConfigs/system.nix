@@ -7,12 +7,12 @@
     config.MyCore.security.root.harden = false;
     config.MyCore.security.firewall.enable = false;
     config.MyCore.security.firewall.superharden = false;
-    config.MyCore.security.allowedTCPPorts = [];
-    config.MyCore.security.allowedUDPPorts = [];
+    config.MyCore.security.firewall.allowedTCPPorts = [];
+    config.MyCore.security.firewall.allowedUDPPorts = [];
     config.MyCore.security.services.harden = false;
     config.MyCore.security.services.services = [];
     config.MyCore.security.networking.harden = false;
-    config.MyCore.security.rotateMacAddress = false;
+    config.MyCore.security.networking.rotateMacAddress = false;
     config.MyCore.security.pam.harden = false;
     config.MyCore.security.ports.harden = false;
     config.MyCore.security.ports.rules = "";
@@ -25,7 +25,7 @@
     # config.MyCore.nixos.printing.printers = [];
     config.MyCore.misc.gaming.enable = false;
     config.MyCore.misc.gaming.enableModrinth = false;
-    config.MyCore.misc.wallpaper = "";
+    config.MyCore.misc.wallpaper.filename = "";
     config.MyCore.misc.virtualisation.enable = false;
     config.MyCore.misc.virtualisation.enableGPUPassthroughSupport = false;
 }
