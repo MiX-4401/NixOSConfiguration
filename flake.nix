@@ -1,5 +1,5 @@
 {
-    description = "Multi-Host Modular System Configurations";
+    description = "Multi-Host Modular System Configurations for 26.05";
     
     inputs = {
 
