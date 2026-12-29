@@ -20,18 +20,18 @@
 
             # Install support for games
             home.packages = lib.mkIf config.noctalia.bundles.gaming.enable [
-                wineWow64Packages.full      # Wine support
-                winetricks                  # Wine support
+                pkgs.wineWow64Packages.full      # Wine support
+                pkgs.winetricks                  # Wine support
             ];  
         }
 
         # Install games
         (lib.mkIf config.noctalia.bundles.gaming.games {
             home.packages =  [
-                modrinth-app                # Minecraft client
-                sauerbraten                 # Awesome game
-                mindustry                   # Another awesome game
-                supertuxkart                # Another other awesome game
+                pkgs.modrinth-app                # Minecraft client
+                pkgs.sauerbraten                 # Awesome game
+                pkgs.mindustry                   # Another awesome game
+                pkgs.supertuxkart                # Another other awesome game
             ];
         })
     ];  

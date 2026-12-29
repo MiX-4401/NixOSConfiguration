@@ -10,6 +10,6 @@
     };
 
     config = {
-        nix.settings.download-buffer-size = config.MyCore.nix.downloadBufferSize;
+        nix.settings.download-buffer-size = config.MyCore.nix.updates.downloadBufferSize;
     };
 }
