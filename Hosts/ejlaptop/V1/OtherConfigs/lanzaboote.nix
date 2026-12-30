@@ -6,7 +6,7 @@
 
     imports = [
         lanzaboote.nixosModules.lanzaboote
-    ]
+    ];
 
     # Install dependancies 
     environment.systemPackages = with pkgs; [
