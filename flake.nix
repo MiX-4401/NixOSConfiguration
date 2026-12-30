@@ -74,7 +74,7 @@
         nixosConfigurations.ejlaptop = nixpkgs.lib.nixosSystem {
             inherit system;
             specialArgs = { inherit inputs pkgs pkgsUnstable; username = "ejradford"; hostname = "ejlaptop"; };
-            modules = [ ./Hosts/ejlaptop/V1/configuration.nix disko.nixosModules.disko ];
+            modules = [ ./Hosts/ejlaptop/V1/configuration.nix disko.nixosModules.disko lanzaboote.nixosModules.lanzaboote ];
         };
 
     };

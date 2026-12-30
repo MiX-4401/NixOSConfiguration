@@ -10,6 +10,7 @@
         ./services.nix
         ./pam.nix
         ./ports.nix
+        ./secureboot.nix
         # ./auditing.nix    To be re-built
         # ./sandboxing.nix  To be re-built
     ];

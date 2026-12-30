@@ -12,9 +12,6 @@
     };
 
     config = lib.mkIf config.MyCore.security.secureboot.enable {
-        imports = [
-            inputs.lanzaboote.nixosModules.lanzaboote
-        ];
 
         # Install dependancies 
         environment.systemPackages = with pkgs; [
