@@ -1,11 +1,6 @@
 Overall:
-FIX: Need to rewrite all options to match what I have written in the relevant glossaries
-FIX: Need to create sleep/hibernation module
-FIX: Need to create idle module 
-FIX: Need to create/fix git module
 FEAT: Need to investigate proper secret management (Agenix)
-FIX: Need to understand and ensure a single networkamanger (networkmanager) is set which can be overidden if required
-FEAT: Need to update firewall module to include a modern firewall service and fail2ban
+FIX: Need to understand and ensure a single networkmanager (networkmanager) is set which can be overidden if required
 
 ejlaptop:
 FEAT: Need to setup Lanzaboote
@@ -18,7 +13,7 @@ FEAT: Need to setup disko
 FEAT: Need to move to LUKs
 FEAT: Need to move to BTRFS
 FEAT: Need to setup UEFI protector
-FEAT: Need to move to Noctalia  
+FEAT: Need to move to Noctalia
 FEAT: Need to create YubiKey module for PAM/LUKs 2fa
 
 BUG:

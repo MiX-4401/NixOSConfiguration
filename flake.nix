@@ -15,10 +15,8 @@
         noctalia.url = "github:noctalia-dev/noctalia";
         noctalia.inputs.nixpkgs.follows = "nixpkgs";
 
-        noctalia-plugins = {
-            url = "github:noctalia-dev/official-plugins";
-            flake = false;
-        };
+        noctalia-plugins.url = "github:noctalia-dev/official-plugins";
+        noctalia-plugins.flake = false;
     
         # Diskio contains: Helper libraries for declarative disk management
         disko.url = "github:nix-community/disko";
@@ -69,14 +67,14 @@
         nixosConfigurations.ejdesktop = nixpkgs.lib.nixosSystem {
             inherit system;
             specialArgs = { inherit inputs pkgs pkgsUnstable; username = "ejradford"; hostname = "ejdesktop"; };
-            modules = [ ./Hosts/ejdesktop/V1/configuration.nix ];  # System impacting modules are imported here. Other modules are imported lazely elsewhere
+            modules = [ ./Hosts/ejdesktop/V1/configuration.nix disko.nixosModules.disko ];  # System impacting modules are imported here. Other modules are imported lazely elsewhere
         };
 
         # My laptop configuration
         nixosConfigurations.ejlaptop = nixpkgs.lib.nixosSystem {
             inherit system;
             specialArgs = { inherit inputs pkgs pkgsUnstable; username = "ejradford"; hostname = "ejlaptop"; };
-            modules = [ ./Hosts/ejlaptop/V1/configuration.nix disko.nixosModules.disko];
+            modules = [ ./Hosts/ejlaptop/V1/configuration.nix disko.nixosModules.disko ];
         };
 
     };

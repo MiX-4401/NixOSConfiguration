@@ -30,7 +30,8 @@
     config = lib.mkIf config.MyCore.security.firewall.enable {
         
         # Enable firewall via nftables
-        networking.nftables.enable = true;     # Set nftables to the preferred firewall backend
+        networking.nftables.enable = true;      # Set nftables to the preferred firewall backend
+        services.fail2ban.enable = true;        # Enable Fail2Ban, this typically uses iptables by default, however the networkin.nftables.enable option can change this to use nftables instead 
         networking.firewall = {
             enable = true;
             
