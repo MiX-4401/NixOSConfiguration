@@ -19,7 +19,7 @@ cam_filter_regex    = ""      # Reports tools, value ignores camera clients whic
 screen_filter_regex = ""      # Reports tools, value ignores screenshare clients which match app name (regex)
 
 [location]
-auto_locate = false;          # Resolve location by IP address
+auto_locate = false          # Resolve location by IP address
 address = "Melbourne, AU"
 
 [accessibility]
