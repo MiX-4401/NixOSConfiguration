@@ -11,7 +11,6 @@
         # Host specific imports
         ./hardware-configuration.nix                # Imwport of hardware configurations and mount points 
         ./OtherConfigs/disko.nix                    # Enable disko management of storage device partitions
-        # ./OtherConfigs/lanzaboote.nix               # Enable secureboot via Lanzaboote implementation
     ];
 
     # Host specific software

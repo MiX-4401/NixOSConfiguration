@@ -16,6 +16,7 @@
     config.MyCore.security.pam.harden = false;
     config.MyCore.security.ports.harden = false;
     config.MyCore.security.ports.rules = "";
+    config.MyCore.security.secureboot.enable = true;
     # config.MyCore.nix.updates.downloadBufferSize = 
     config.MyCore.nix.garbageCollection.enable = false; 
     config.MyCore.nix.garbageCollection.period = "weekly";

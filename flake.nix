@@ -67,7 +67,7 @@
         nixosConfigurations.ejdesktop = nixpkgs.lib.nixosSystem {
             inherit system;
             specialArgs = { inherit inputs pkgs pkgsUnstable; username = "ejradford"; hostname = "ejdesktop"; };
-            modules = [ ./Hosts/ejdesktop/V1/configuration.nix disko.nixosModules.disko ];  # System impacting modules are imported here. Other modules are imported lazely elsewhere
+            modules = [ ./Hosts/ejdesktop/V1/configuration.nix disko.nixosModules.disko lanzaboote.nixosModules.lanzaboote ];  # System impacting modules are imported here. Other modules are imported lazely elsewhere
         };
 
         # My laptop configuration
