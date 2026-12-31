@@ -1,7 +1,6 @@
 Overall:
 FEAT: Need to investigate proper secret management (Agenix)
 FIX: Need to understand and ensure a single networkmanager (networkmanager) is set which can be overidden if required
-FEAT: Need to investigate and implement Measured boot via Lanzaboote https://nix-community.github.io/lanzaboote/how-to-guides/enable-measured-boot.html
 
 ejlaptop:
 DONE!!

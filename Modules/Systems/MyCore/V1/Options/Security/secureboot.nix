@@ -34,9 +34,10 @@
             autoGenerateKeys.enable = true;         # Automatically generate keys via sbctl
             autoEnrollKeys.enable = true;           # Allow auto enrolling of keys
             autoEnrollKeys.autoReboot = true;       # Automatically reboot device to enroll keys
+            configurationLimit = 4;                 # Required to limit the generations stored on the ESP
         };
 
-        boot.lanzaboote.measuredBoot = lib.mkIf config.MyCore.security.securetboot.measuredBoot {
+        boot.lanzaboote.measuredBoot = lib.mkIf config.MyCore.security.secureboot.measuredBoot {
             enable = true;
             pcrs = [ 0 4 7 ];
         };
