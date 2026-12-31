@@ -9,6 +9,12 @@
             default = false;
             description = "Enable secureboot";
         };
+
+        measuredBoot = lib.mkOption {
+            type = lib.types.bool;
+            default = false;
+            description = "Enable measured boott";
+        };
     };
 
     config = lib.mkIf config.MyCore.security.secureboot.enable {
@@ -28,6 +34,11 @@
             autoGenerateKeys.enable = true;         # Automatically generate keys via sbctl
             autoEnrollKeys.enable = true;           # Allow auto enrolling of keys
             autoEnrollKeys.autoReboot = true;       # Automatically reboot device to enroll keys
+        };
+
+        boot.lanzaboote.measuredBoot = lib.mkIf config.MyCore.security.securetboot.measuredBoot {
+            enable = true;
+            pcrs = [ 0 4 7 ];
         };
     };
 }
