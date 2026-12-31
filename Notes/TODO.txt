@@ -3,8 +3,7 @@ FEAT: Need to investigate proper secret management (Agenix)
 FIX: Need to understand and ensure a single networkmanager (networkmanager) is set which can be overidden if required
 
 ejlaptop:
-FEAT: Need to setup Lanzaboote
-FEAT: Need to setup UEFI protector
+DONE!!
 
 ejdesktop:
 FEAT: Need to port configs to 26.11
