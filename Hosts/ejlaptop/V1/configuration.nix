@@ -26,9 +26,8 @@
     };
 
     boot.kernelParams = [ "quiet" "rd.udev.log_level=3" "rd.systemd.show_status=auto" ];
-    loader.timeout = 0;
-    consoleLogLevel = 3;
-    initrd.verbose = false;
+    boot.loader.timeout = 0;
+    boot.consoleLogLevel = 3;
     
     boot.kernelPackages = pkgs.linuxPackages_zen;
 }
