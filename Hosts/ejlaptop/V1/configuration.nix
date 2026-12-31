@@ -19,6 +19,16 @@
         microcode-intel
         jellyfin-desktop
     ];
+
+    boot.plymouth = {
+        enable = true;
+        theme = "bgrt";
+    };
+
+    boot.kernelParams = [ "quiet" "rd.udev.log_level=3" "rd.systemd.show_status=auto" ];
+    loader.timeout = 0;
+    consoleLogLevel = 3;
+    initrd.verbose = false;
     
     boot.kernelPackages = pkgs.linuxPackages_zen;
 }

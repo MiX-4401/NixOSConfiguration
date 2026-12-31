@@ -1,6 +1,7 @@
 Overall:
 FEAT: Need to investigate proper secret management (Agenix)
 FIX: Need to understand and ensure a single networkmanager (networkmanager) is set which can be overidden if required
+FEAT: Add Pylmouth LUKs screen
 
 ejlaptop:
 DONE!!
