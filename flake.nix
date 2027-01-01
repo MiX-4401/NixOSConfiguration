@@ -44,7 +44,7 @@
         };
     };
 
-    outputs = inputs@{ self, nixpkgs, home-manager, disko, noctalia, flatpaks, ... }:
+    outputs = inputs@{ self, nixpkgs, home-manager, disko, flatpaks, ... }:
     let
         # Import my custom lib functions
         system = "x86_64-linux";
