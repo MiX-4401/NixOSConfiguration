@@ -16,6 +16,11 @@
     config.MyCore.security.pam.harden = false;
     config.MyCore.security.ports.harden = false;
     config.MyCore.security.ports.rules = "";
+    config.MyCore.security.secureboot.enable = false;
+    config.MyCore.security.agenix.enable = true;
+    config.MyCore.security.agenix.secrets = [
+        { name = "Wifi-UNSC"; value.file = " ../../../../../Hosts/ejdesktop/V1/Secrets/Wifi-UNSC.age"; } # Relative from NixOSConfiguration/Modules/System/MyCore/V1/Options/Security/agenix.nix
+    ];
     # config.MyCore.nix.updates.downloadBufferSize = 
     config.MyCore.nix.garbageCollection.enable = false; 
     config.MyCore.nix.garbageCollection.period = "weekly";

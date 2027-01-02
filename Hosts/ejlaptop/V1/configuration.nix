@@ -12,6 +12,7 @@
         ./hardware-configuration.nix                # Imwport of hardware configurations and mount points 
         ./OtherConfigs/disko.nix                    # Enable disko management of storage device partitions
         ./OtherConfigs/fingerprint.nix              # Enable fingerprint auth for PAM and sudo
+        ./OtherConfigs/networking.nix
     ];
 
     # Host specific software

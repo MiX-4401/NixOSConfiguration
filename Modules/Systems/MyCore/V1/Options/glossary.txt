@@ -1,5 +1,7 @@
 MyCore											# NixOS modules
 	security
+		agenix
+			bool enable							# Enable the Agenix CLI tools
 		sudo
 			bool harden							# Enable hardening of sudo
 		ssh

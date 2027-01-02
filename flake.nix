@@ -26,9 +26,13 @@
         homeManager.url = "github:nix-community/home-manager/release-26.11";
         homeManager.inputs.nixpkgs.follows = "nixpkgs";
 
-        # Lanzaboote contains: Herlper libraries for enabling secureboot systems
+        # Lanzaboote contains: Helper libraries for enabling secureboot systems
         lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
         lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
+
+        # Agenix contains: Helper libraries for enabling secret key management
+        agenix.url = "github:ryantm/agenix";
+        agenix.inputs.nixpkgs.follows = "nixpkgs";
 
         # NixFlatpak contains: Software helper for declaritive Flatpak management (used for Bottles)
         # flatpaks.url = "github:in-a-dil-emma/declarative-flatpak/latest";
@@ -42,7 +46,7 @@
         zen-browser.inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, homeManager, disko, lanzaboote, noctalia, ... }:
+    outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, homeManager, disko, lanzaboote, agenix, noctalia, ... }:
     let
         # Set default packages
         system = "x86_64-linux";
@@ -74,7 +78,7 @@
         nixosConfigurations.ejlaptop = nixpkgs.lib.nixosSystem {
             inherit system;
             specialArgs = { inherit inputs pkgs pkgsUnstable; username = "ejradford"; hostname = "ejlaptop"; };
-            modules = [ ./Hosts/ejlaptop/V1/configuration.nix disko.nixosModules.disko lanzaboote.nixosModules.lanzaboote ];
+            modules = [ ./Hosts/ejlaptop/V1/configuration.nix disko.nixosModules.disko lanzaboote.nixosModules.lanzaboote inputs.agenix.nixosModules.agenix ];
         };
 
     };
